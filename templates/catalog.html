@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Каталог{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="header">
+        <h1><a href="{% url 'catalog' %}">Каталог</a></h1>
+    </div>
+
+    <!-- Сортировка -->
+    <div class="sort-block">
+        <a href="{% url 'catalog' %}?sort=name">По названию</a> |
+        <a href="{% url 'catalog' %}?sort=price_asc">По цене ↑</a> |
+        <a href="{% url 'catalog' %}?sort=price_desc">По цене ↓</a>
+    </div>
+
+    <div class="content" style="display:flex; flex-wrap:wrap; gap: 24px; align-items: flex-start;">
+    {% for phone in phones %}
+        <div class="phone" style="padding:10px; width:200px;">
+            <h2 style="font-size:1.2em;"><a href="{% url 'product' slug=phone.slug %}">{{ phone.name }}</a></h2>
+            <p>Стоимость: {{ phone.price }} р.</p>
+            <img src="{{ phone.image }}" alt="{{ phone.name }}" width="150" />
+        </div>
+    {% empty %}
+        <p>Телефонов нет.</p>
+    {% endfor %}
+</div>
+    </div>
+</div>
+{% endblock %}
